@@ -1,14 +1,45 @@
 # مُنقذ | Munqith
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+مُنقذ منصة مجتمعية مجانية لأهالي بورسعيد وبورفؤاد، تساعد على نشر طلبات التبرع بالدم وعرض الأدوية الفائضة الصالحة، وتقرّب من يحتاج المساعدة ممن يستطيع تقديمها.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+> المنصة وسيلة للتنسيق المجتمعي وليست خدمة طبية أو بديلاً عن الرعاية العاجلة. اتصل بالإسعاف على 123 للحالات الحرجة. يُراجع الدواء مع صيدلي، ويكون التبرع بالدم في مركز معتمد.
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+## المزايا
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+- نشر طلب احتياج أو عرض متاح للدم والأدوية، مع فلاتر للنوع والدور والمنطقة والاستعجال.
+- اختيار موقع سريع من مناطق وشوارع بورسعيد وبورفؤاد، أو كتابة العنوان يدوياً وإضافة علامة مميزة.
+- عرض تفاصيل الحالة ومعلومات الإثبات والكمية والصلاحية، ونسخ ملخصها أو حفظها في المفضلة.
+- تسجيل الرسائل والحالات والمفضلة محلياً في متصفح الجهاز؛ لا تُرسل الرسائل تلقائياً إلى جهة خارجية.
+- واجهة عربية وإنجليزية، وتصميم متجاوب للموبايل والتابلت والديسكتوب، مع حركات خفيفة تحترم إعداد تقليل الحركة.
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+## التقنيات
+
+تستخدم الواجهة HTML5 وCSS3 وTypeScript وReact وVite. تُحمّل خطوط Cairo العربية واللاتينية محلياً مع خطوط احتياطية، وتُستخدم أيقونات Lucide. يتضمن المشروع أيضاً خادماً مبنياً على Express وواجهات tRPC، مع Drizzle لإدارة مخطط قاعدة البيانات.
+
+## التشغيل والتطوير
+
+يتطلب المشروع Node.js وpnpm. من مجلد المشروع شغّل:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+لفحص الأنواع والاختبارات وبناء نسخة الإنتاج:
+
+```bash
+pnpm check
+pnpm test
+pnpm build
+pnpm start
+```
+
+يستخدم `pnpm dev` المنفذ 3000 افتراضياً، ويمكن تغييره عبر متغير البيئة `PORT`. يخدم `pnpm start` ملفات البناء من `dist/`.
+
+## التخزين المحلي
+
+تُحفظ الحالات والمفضلة والرسائل في `localStorage` بالمتصفح الحالي. مسح بيانات الموقع أو استخدام متصفح أو جهاز آخر لا ينقل هذه السجلات؛ لا يتضمن هذا الإصدار مزامنة سحابية لها. تتيح الواجهة استعادة البيانات التجريبية وإدارة السجلات المحلية.
+
+## الخطوط والترخيص
+
+يُضمّن خط Cairo من [مستودع Cairo الرسمي](https://github.com/Gue3bara/Cairo)، بموجب رخصة SIL Open Font License 1.1. نسخة الرخصة في `client/public/fonts/Cairo-OFL.txt`. وتبقى ملفات Noto Sans Arabic الاحتياطية مرفقة مع ملف رخصتها.
